@@ -1,5 +1,13 @@
 # Release notes for seo-bundle
 
+## v1.9.0 - 2026-12-24
+
+Addresses naming the front controller redirect to the clean ones. In the prod environment, /index.php/page answers a permanent redirect to /page, query string included, so search engines no longer index every page twice.
+
+- Nothing to configure
+- Only GET and HEAD requests are redirected: a POST would lose its body
+- An application carrying its own redirect can drop it
+
 ## v1.8.0 - 2026-11-07
 
 The founder described as a person of their own, linked to the organization both ways. Search engines and language models then read one company and one person, rather than several homonyms to reconcile across the blocks of a site.
