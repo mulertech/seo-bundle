@@ -8,6 +8,7 @@ use MulerTech\SeoBundle\Controller\LlmsController;
 use MulerTech\SeoBundle\Controller\RobotsController;
 use MulerTech\SeoBundle\Controller\SitemapController;
 use MulerTech\SeoBundle\Controller\SocialCardController;
+use MulerTech\SeoBundle\EventListener\IndexPhpRedirectListener;
 use MulerTech\SeoBundle\Model\LlmsSectionProviderInterface;
 use MulerTech\SeoBundle\Model\SitemapUrlProviderInterface;
 use MulerTech\SeoBundle\Model\SocialCardSourceProviderInterface;
@@ -359,6 +360,15 @@ final class MulerTechSeoBundle extends AbstractBundle
         $container->services()
             ->alias(SocialCardController::class, 'mulertech_seo.controller.social_card')
             ->public();
+
+        // Ahead of the router and the firewall: neither has anything to say about an address that
+        // only repeats another.
+        $container->services()
+            ->set('mulertech_seo.index_php_redirect', IndexPhpRedirectListener::class)
+            ->args([
+                '$environment' => '%kernel.environment%',
+            ])
+            ->tag('kernel.event_listener', ['event' => 'kernel.request', 'priority' => 5000]);
 
         if (class_exists(AbstractExtension::class)) {
             $container->services()

@@ -58,6 +58,14 @@ final class MulerTechSeoBundleTest extends TestCase
         self::assertTrue($containerBuilder->hasAlias(SitemapService::class));
     }
 
+    public function testTheFrontControllerRedirectRunsBeforeTheRouter(): void
+    {
+        $definition = $this->loadBundleConfig([])->getDefinition('mulertech_seo.index_php_redirect');
+
+        self::assertSame([['event' => 'kernel.request', 'priority' => 5000]], $definition->getTag('kernel.event_listener'));
+        self::assertSame('%kernel.environment%', $definition->getArgument('$environment'));
+    }
+
     public function testLoadExtensionRegistersMetaTagServiceWithDefaults(): void
     {
         $containerBuilder = $this->loadBundleConfig([]);

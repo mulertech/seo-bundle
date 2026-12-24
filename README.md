@@ -391,6 +391,10 @@ mulertech_seo:
     resource: "@MulerTechSeoBundle/config/routes.yaml"
 ```
 
+### Addresses naming the front controller
+
+In the `prod` environment, `/index.php/page` redirects permanently to `/page`, query string included. A web server that lets the front controller be named in the address otherwise serves every page twice, and search engines index both. Nothing to configure. Only `GET` and `HEAD` requests are redirected: a `POST` would lose its body.
+
 ### 7. SEO fields trait (optional)
 
 Add `metaDescription` and `metaKeywords` fields to any entity:
